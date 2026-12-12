@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Baxolele Gudla\\Documents\\My Programming Projects\\CollaboRate system\\Application\\CollaboRate\\CollaboRate\\CollaboRate.csproj": {}
+    "C:\\Users\\Baxolele Gudla\\Documents\\GitHub\\CollaboRate-system\\Application\\CollaboRate\\CollaboRate\\CollaboRate.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Baxolele Gudla\\Documents\\My Programming Projects\\CollaboRate system\\Application\\CollaboRate\\CollaboRate\\CollaboRate.csproj": {
+    "C:\\Users\\Baxolele Gudla\\Documents\\GitHub\\CollaboRate-system\\Application\\CollaboRate\\CollaboRate\\CollaboRate.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Baxolele Gudla\\Documents\\My Programming Projects\\CollaboRate system\\Application\\CollaboRate\\CollaboRate\\CollaboRate.csproj",
+        "projectUniqueName": "C:\\Users\\Baxolele Gudla\\Documents\\GitHub\\CollaboRate-system\\Application\\CollaboRate\\CollaboRate\\CollaboRate.csproj",
         "projectName": "CollaboRate",
-        "projectPath": "C:\\Users\\Baxolele Gudla\\Documents\\My Programming Projects\\CollaboRate system\\Application\\CollaboRate\\CollaboRate\\CollaboRate.csproj",
+        "projectPath": "C:\\Users\\Baxolele Gudla\\Documents\\GitHub\\CollaboRate-system\\Application\\CollaboRate\\CollaboRate\\CollaboRate.csproj",
         "packagesPath": "C:\\Users\\Baxolele Gudla\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Baxolele Gudla\\Documents\\My Programming Projects\\CollaboRate system\\Application\\CollaboRate\\CollaboRate\\obj\\",
+        "outputPath": "C:\\Users\\Baxolele Gudla\\Documents\\GitHub\\CollaboRate-system\\Application\\CollaboRate\\CollaboRate\\obj\\",
         "projectStyle": "PackageReference",
         "skipContentFileWrite": true,
         "UsingMicrosoftNETSdk": false,

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "D7aYWNNLdzA=",
+  "dgSpecHash": "EB6YBXVuCcA=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Baxolele Gudla\\Documents\\My Programming Projects\\CollaboRate system\\Application\\CollaboRate\\CollaboRate\\CollaboRate.csproj",
+  "projectFilePath": "C:\\Users\\Baxolele Gudla\\Documents\\GitHub\\CollaboRate-system\\Application\\CollaboRate\\CollaboRate\\CollaboRate.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Baxolele Gudla\\.nuget\\packages\\microsoft.aspnetcore.connections.abstractions\\3.1.0\\microsoft.aspnetcore.connections.abstractions.3.1.0.nupkg.sha512",
     "C:\\Users\\Baxolele Gudla\\.nuget\\packages\\microsoft.aspnetcore.http.connections.client\\3.1.0\\microsoft.aspnetcore.http.connections.client.3.1.0.nupkg.sha512",

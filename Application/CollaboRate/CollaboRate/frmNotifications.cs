@@ -56,7 +56,7 @@ namespace CollaboRate
             flpNotifications.ResumeLayout(true);
         }
 
-        public async Task InitializeNotificationsAsync(int userId, int groupId)
+        public async Task InitializeNotificationsAsync(int groupId)
         {
             try
             {
@@ -73,8 +73,8 @@ namespace CollaboRate
                 flpNotifications.Controls.Clear();
 
                 // Fetch Data
-                string url = $"{ApiBaseUrl}/api/Notifications/user/{userId}/group/{groupId}";
-                var response = await client.GetAsync(url);
+                string url = $"api/Notifications/user/group/{groupId}";
+                var response = await ApiClient.HttpClient.GetAsync(url);
 
                 if (response.IsSuccessStatusCode)
                 {
@@ -98,7 +98,7 @@ namespace CollaboRate
                         AdjustChildControlWidths();
 
                         // Mark all as read now that they are displayed
-                        await MarkNotificationsAsReadAsync(userId, groupId);
+                        await MarkNotificationsAsReadAsync(groupId);
                     }
                     else
                     {
@@ -193,12 +193,12 @@ namespace CollaboRate
             }
         }
 
-        private async Task MarkNotificationsAsReadAsync(int userId, int groupId)
+        private async Task MarkNotificationsAsReadAsync(int groupId)
         {
             try
             {
-                string url = $"{ApiBaseUrl}/api/Notifications/mark-all-read/user/{userId}/group/{groupId}";
-                await client.PutAsync(url, null);
+                string url = $"api/Notifications/mark-all-read/user/group/{groupId}";
+                await ApiClient.HttpClient.PutAsync(url, null);
             }
             catch (Exception ex)
             {

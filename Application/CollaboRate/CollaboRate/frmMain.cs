@@ -186,12 +186,12 @@ namespace CollaboRate
         }
 
         // Method to load notification preferences from API
-        public async Task<bool> LoadUserSettingsAsync(int userId)
+        public async Task<bool> LoadUserSettingsAsync()
         {
             try
             {
-                string url = $"{ApiBaseUrl}/api/UserSettings/{userId}";
-                var response = await client.GetAsync(url);
+                string url = $"api/UserSettings";
+                var response = await ApiClient.HttpClient.GetAsync(url);
 
                 if (response.IsSuccessStatusCode)
                 {
@@ -235,10 +235,10 @@ namespace CollaboRate
             SignalRService.Instance.OnNotificationReceived += HandleRealTimeNotificationOnMain;
 
             // Check unread status on startup
-            await CheckUnreadNotificationsAsync(CurrentUser.User_ID, CurrentGroup.Group_ID);
+            await CheckUnreadNotificationsAsync(CurrentGroup.Group_ID);
 
             // Load user notification preferences from API
-            await LoadUserSettingsAsync(CurrentUser.User_ID);
+            await LoadUserSettingsAsync();
         }
 
         // Method to get the role of a user
@@ -333,7 +333,7 @@ namespace CollaboRate
                     await RefreshDisplayedFormData();
 
                     // Refresh unread indicator for the selected group
-                    await CheckUnreadNotificationsAsync(CurrentUser.User_ID, CurrentGroup.Group_ID);
+                    await CheckUnreadNotificationsAsync(CurrentGroup.Group_ID);
                 }
             }
             catch (Exception ex)
@@ -416,13 +416,13 @@ namespace CollaboRate
             // Reset the main form icon once the notification window closes (after reading)
             notifForm.FormClosed += async (s, args) =>
             {
-                await CheckUnreadNotificationsAsync(CurrentUser.User_ID, CurrentGroup.Group_ID);
+                await CheckUnreadNotificationsAsync(CurrentGroup.Group_ID);
             };
 
             notifForm.Show();
 
             // Load data dynamically
-            await notifForm.InitializeNotificationsAsync(CurrentUser.User_ID, CurrentGroup.Group_ID);
+            await notifForm.InitializeNotificationsAsync(CurrentGroup.Group_ID);
         }
 
         private void btnSuccess_Click(object sender, EventArgs e)
@@ -453,7 +453,7 @@ namespace CollaboRate
         }
 
         // Method to check for unread notifications
-        public async Task CheckUnreadNotificationsAsync(int userId, int groupId)
+        public async Task CheckUnreadNotificationsAsync(int groupId)
         {
             if (groupId <= 0)
             {
@@ -463,8 +463,8 @@ namespace CollaboRate
 
             try
             {
-                string url = $"{ApiBaseUrl}/api/Notifications/unread-count/user/{userId}/group/{groupId}";
-                var response = await client.GetAsync(url);
+                string url = $"api/Notifications/unread-count/user/group/{groupId}";
+                var response = await ApiClient.HttpClient.GetAsync(url);
 
                 if (response.IsSuccessStatusCode)
                 {

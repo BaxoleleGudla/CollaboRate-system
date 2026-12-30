@@ -54,14 +54,14 @@ namespace CollaboRate
         {
             try
             {
-                string url = $"https://collaborateapi.runasp.net/api/Groups/group/{groupId}/users";
+                string url = $"api/Groups/group/{groupId}/users";
 
                 if (string.IsNullOrEmpty(keyword) == false)
                 {
                     url += $"?keyword={Uri.EscapeDataString(keyword)}";
                 }
 
-                HttpResponseMessage response = await client.GetAsync(url);
+                HttpResponseMessage response = await ApiClient.HttpClient.GetAsync(url);
 
                 if (!response.IsSuccessStatusCode)
                 {
@@ -309,9 +309,9 @@ namespace CollaboRate
                     var content = new StringContent(json, Encoding.UTF8, "application/json");
 
                     // API endpoint URL for adding tasks
-                    string apiUrl = "https://collaborateapi.runasp.net/api/Tasks/tasks";
+                    string apiUrl = "api/Tasks/tasks";
 
-                    HttpResponseMessage response = await client.PostAsync(apiUrl, content);
+                    HttpResponseMessage response = await ApiClient.HttpClient.PostAsync(apiUrl, content);
 
                     response.EnsureSuccessStatusCode();
 
@@ -419,10 +419,10 @@ namespace CollaboRate
 
                     var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-                    string url = $"https://collaborateapi.runasp.net/api/Tasks/tasks/update";
+                    string url = $"api/Tasks/tasks/update";
 
                     // Send put request
-                    HttpResponseMessage response = await client.PutAsync(url, content);
+                    HttpResponseMessage response = await ApiClient.HttpClient.PutAsync(url, content);
 
                     if (response.IsSuccessStatusCode)
                     {
@@ -469,7 +469,7 @@ namespace CollaboRate
         }
 
         // Method to delete a task
-        private async Task<bool> DeleteTaskAsync(int taskId, int deletedByUserId)
+        private async Task<bool> DeleteTaskAsync(int taskId)
         {
             if (MessageBox.Show("Are you sure you want to delete this task?", "Delete Task", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
@@ -479,10 +479,10 @@ namespace CollaboRate
 
                     if (task_ID > 0)
                     {
-                        string url = $"{ApiBaseUrl}/api/Tasks/tasks/{taskId}/delete?deletedByUserId={deletedByUserId}";
+                        string url = $"api/Tasks/tasks/{taskId}/delete";
 
                         // Send DELETE request
-                        HttpResponseMessage response = await client.DeleteAsync(url);
+                        HttpResponseMessage response = await ApiClient.HttpClient.DeleteAsync(url);
 
                         if (response.IsSuccessStatusCode)
                         {
@@ -598,7 +598,7 @@ namespace CollaboRate
 
         private async void btnDeleteTask_Click(object sender, EventArgs e)
         {
-            await DeleteTaskAsync(task_ID, CurrentUser.User_ID);
+            await DeleteTaskAsync(task_ID);
         }
     }
 }

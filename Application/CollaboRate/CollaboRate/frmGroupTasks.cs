@@ -179,9 +179,9 @@ namespace CollaboRate
 
             string queryString = string.Join("&", queryParams);
 
-            string url = $"https://collaborateapi.runasp.net/api/Tasks/tasks/by-group?{queryString}";
+            string url = $"api/Tasks/tasks/by-group?{queryString}";
 
-            var response = await client.GetAsync(url);
+            var response = await ApiClient.HttpClient.GetAsync(url);
 
             if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
             {
@@ -265,9 +265,9 @@ namespace CollaboRate
                 pbLoadingSpinner.Visible = true;
                 dgViewTasks.Enabled = false;
 
-                string url = $"https://collaborateapi.runasp.net/api/Tasks/tasks/{taskId}/change-status?isCompleted={status}";
+                string url = $"api/Tasks/tasks/{taskId}/change-status?isCompleted={status}";
 
-                var response = await client.PutAsync(url, null);
+                var response = await ApiClient.HttpClient.PutAsync(url, null);
 
                 if (response.IsSuccessStatusCode)
                 {
@@ -329,8 +329,6 @@ namespace CollaboRate
 
                         if (success)
                         {
-                            //group.HasPendingRequest = false;
-                            //dgViewProjectGroups.InvalidateCell(e.ColumnIndex, e.RowIndex);
                             await DisplayTasksAsync(CurrentGroup.Group_ID);
                             AlertBox(Color.LightGreen, Color.SeaGreen, "Success", "Task marked as incomplete.", Properties.Resources.Success_Icon);
                         }
@@ -341,8 +339,6 @@ namespace CollaboRate
 
                         if (success)
                         {
-                            //group.HasPendingRequest = true;
-                            //dgViewProjectGroups.InvalidateCell(e.ColumnIndex, e.RowIndex);
                             await DisplayTasksAsync(CurrentGroup.Group_ID);
                             AlertBox(Color.LightGreen, Color.SeaGreen, "Success", "Task marked as completed.", Properties.Resources.Success_Icon);
                         }

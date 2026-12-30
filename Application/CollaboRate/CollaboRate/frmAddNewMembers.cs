@@ -18,7 +18,6 @@ namespace CollaboRate
         // Custom property for parent form reference
         public frmEditGroup EditParentForm { get; set; }
 
-        private const string ApiBaseUrl = "https://collaborateapi.runasp.net";
         private readonly HttpClient client = new HttpClient
         {
             Timeout = TimeSpan.FromSeconds(30)
@@ -191,9 +190,9 @@ namespace CollaboRate
         {
             try
             {
-                string url = $"https://collaborateapi.runasp.net/api/Users/not-in-group/{currentGroupId}?currentUserId={CurrentUser.User_ID}&keyword={keyword}";
+                string url = $"api/Users/not-in-group/{currentGroupId}?keyword={keyword}";
 
-                HttpResponseMessage response = await client.GetAsync(url);
+                HttpResponseMessage response = await ApiClient.HttpClient.GetAsync(url);
 
                 response.EnsureSuccessStatusCode();
 

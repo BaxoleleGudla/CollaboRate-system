@@ -90,9 +90,9 @@ namespace CollaboRate
                     return new List<MessageDto>();
                 }
 
-                string url = $"{ApiBaseUrl}/api/GroupMessages/messages?groupId={groupId}&pageNumber={pageNumber}&pageSize={pageSize}&keyword={keyword}";
+                string url = $"api/GroupMessages/messages?groupId={groupId}&pageNumber={pageNumber}&pageSize={pageSize}&keyword={keyword}";
 
-                var response = await client.GetAsync(url, cancellationToken);
+                var response = await ApiClient.HttpClient.GetAsync(url, cancellationToken);
 
                 if (!response.IsSuccessStatusCode)
                 {
@@ -215,9 +215,9 @@ namespace CollaboRate
                 var json = JsonSerializer.Serialize(newMessage);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-                string url = $"{ApiBaseUrl}/api/GroupMessages/messages";
+                string url = $"api/GroupMessages/messages";
 
-                HttpResponseMessage response = await client.PostAsync(url, content);
+                HttpResponseMessage response = await ApiClient.HttpClient.PostAsync(url, content);
 
                 if (response.IsSuccessStatusCode)
                 {

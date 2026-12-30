@@ -201,14 +201,14 @@ namespace CollaboRate
         // Method to get meetings
         private async Task<List<MeetingDto>> GetMeetingsAsync(int groupId, string keyword = null)
         {
-            string url = $"https://collaborateapi.runasp.net/api/Meetings/group/{groupId}";
+            string url = $"api/Meetings/group/{groupId}";
 
             if (string.IsNullOrWhiteSpace(keyword) == false)
             {
                 url += $"?keyword={Uri.EscapeDataString(keyword)}";
             }
 
-            var response = await client.GetAsync(url);
+            var response = await ApiClient.HttpClient.GetAsync(url);
 
             if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
             {
@@ -298,9 +298,9 @@ namespace CollaboRate
 
             string queryString = string.Join("&", queryParams);
 
-            string url = $"https://collaborateapi.runasp.net/api/Tasks/tasks/by-group?{queryString}";
+            string url = $"api/Tasks/tasks/by-group?{queryString}";
 
-            var response = await client.GetAsync(url);
+            var response = await ApiClient.HttpClient.GetAsync(url);
 
             if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
             {
@@ -441,7 +441,7 @@ namespace CollaboRate
                     if (data.Count > 0)
                     {
                         lblMemberEvaluations.Visible = false;
-                        double groupAverageRating = data.Average(user => user.AverageScore);
+                        double groupAverageRating = Math.Round(data.Average(user => user.AverageScore), 2);
                         lblAverageRating.Text = groupAverageRating >= 0 ? groupAverageRating.ToString() + " / 5.0": "0";
                     }
                     else

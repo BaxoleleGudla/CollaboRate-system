@@ -154,14 +154,14 @@ namespace CollaboRate
         // Method to load meetings
         private async Task<List<MeetingDto>> GetMeetingsAsync(int groupId, string keyword = null)
         {
-            string url = $"https://collaborateapi.runasp.net/api/Meetings/group/{groupId}";
+            string url = $"api/Meetings/group/{groupId}";
 
             if (string.IsNullOrWhiteSpace(keyword) == false)
             {
                 url += $"?keyword={Uri.EscapeDataString(keyword)}";
             }
 
-            var response = await client.GetAsync(url);
+            var response = await ApiClient.HttpClient.GetAsync(url);
 
             if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
             {
@@ -242,10 +242,10 @@ namespace CollaboRate
                 pbLoadingSpinner.Visible = true;
                 dgViewMeetings.Enabled = false;
 
-                string url = $"https://collaborateapi.runasp.net/api/Meetings/cancel/{meetingId}";
+                string url = $"api/Meetings/cancel/{meetingId}";
 
                 // Send DELETE request
-                HttpResponseMessage response = await client.DeleteAsync(url);
+                HttpResponseMessage response = await ApiClient.HttpClient.DeleteAsync(url);
 
                 if (response.IsSuccessStatusCode)
                 {

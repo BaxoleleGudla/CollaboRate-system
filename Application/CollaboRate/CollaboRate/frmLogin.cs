@@ -136,9 +136,9 @@ namespace CollaboRate
 
                     string json = JsonSerializer.Serialize(loginData);
                     var content = new StringContent(json, Encoding.UTF8, "application/json");
-                    string apiUrl = ApiBaseUrl + "/api/auth/login";
+                    string apiUrl = "api/auth/login";
 
-                    var loginResult = await client.PostAsync(apiUrl, content);
+                    var loginResult = await ApiClient.HttpClient.PostAsync(apiUrl, content);
 
                     if (loginResult.IsSuccessStatusCode)
                     {

@@ -56,7 +56,7 @@ namespace CollaboRate
             txtEmail.Texts = CurrentUser.Email;
 
             // Load user notification preferences from API
-            await LoadUserSettingsAsync(CurrentUser.User_ID);
+            await LoadUserSettingsAsync();
         }
 
         // Method to check email validity
@@ -138,7 +138,7 @@ namespace CollaboRate
         }
 
         // Method to update username and email
-        public async Task<bool> UpdateUserProfileAsync(int userId, string username, string email)
+        public async Task<bool> UpdateUserProfileAsync(string username, string email)
         {
             try
             {
@@ -150,7 +150,7 @@ namespace CollaboRate
 
                     var updateDto = new UpdateUserDto
                     {
-                        User_ID = userId,
+                        User_ID = 0,
                         Username = username,
                         Email = email
                     };
@@ -158,9 +158,9 @@ namespace CollaboRate
                     var json = JsonSerializer.Serialize(updateDto);
                     var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-                    string url = $"{ApiBaseUrl}/api/Account/users/{userId}";
+                    string url = $"api/Account/users";
 
-                    var response = await client.PutAsync(url, content);
+                    var response = await ApiClient.HttpClient.PutAsync(url, content);
 
                     if (response.IsSuccessStatusCode)
                     {
@@ -278,11 +278,11 @@ namespace CollaboRate
 
         private async void btnSaveProfileChanges_Click(object sender, EventArgs e)
         {
-            await UpdateUserProfileAsync(CurrentUser.User_ID, txtUsername.Texts, txtEmail.Texts);
+            await UpdateUserProfileAsync(txtUsername.Texts, txtEmail.Texts);
         }
 
         // Method to update password
-        public async Task<bool> UpdateUserPasswordAsync(int userId, string currentPassword, string newPassword, string confirmPassword)
+        public async Task<bool> UpdateUserPasswordAsync(string currentPassword, string newPassword, string confirmPassword)
         {
             try
             {
@@ -294,7 +294,7 @@ namespace CollaboRate
 
                     var passwordDto = new UpdatePasswordDto
                     {
-                        User_ID = userId,
+                        User_ID = 0,
                         CurrentPassword = currentPassword,
                         NewPassword = newPassword,
                         ConfirmPassword = confirmPassword
@@ -303,15 +303,19 @@ namespace CollaboRate
                     var json = JsonSerializer.Serialize(passwordDto);
                     var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-                    string url = $"{ApiBaseUrl}/api/Account/users/{userId}/password";
+                    string url = $"api/Account/users/password";
 
-                    var response = await client.PutAsync(url, content);
+                    var response = await ApiClient.HttpClient.PutAsync(url, content);
 
                     if (response.IsSuccessStatusCode)
                     {
                         btnChangePassword.Enabled = true;
                         btnChangePassword.ButtonText = "Change Password";
                         pbLoadingSpinnerChangePassword.Visible = false;
+
+                        txtCurrentPassword.Texts = "";
+                        txtNewPassword.Texts = "";
+                        txtConfirmNewPassword.Texts = "";
 
                         AlertBox(Color.LightGreen, Color.SeaGreen, "Success", "Password updated successfully.", Properties.Resources.Success_Icon);
                         return true;
@@ -346,7 +350,7 @@ namespace CollaboRate
 
         private async void btnChangePassword_Click(object sender, EventArgs e)
         {
-            await UpdateUserPasswordAsync(CurrentUser.User_ID, txtCurrentPassword.Texts, txtNewPassword.Texts, txtConfirmNewPassword.Texts);
+            await UpdateUserPasswordAsync(txtCurrentPassword.Texts, txtNewPassword.Texts, txtConfirmNewPassword.Texts);
         }
 
         private void frmSettings_Resize(object sender, EventArgs e)
@@ -364,7 +368,7 @@ namespace CollaboRate
         }
 
         // Method to consume DELETE Account 
-        public async Task<bool> DeleteUserAccountAsync(int userId)
+        public async Task<bool> DeleteUserAccountAsync()
         {
             try
             {
@@ -373,9 +377,9 @@ namespace CollaboRate
 
                 pbLoadingSpinnerDeleteAccount.Visible = true;
 
-                string url = $"{ApiBaseUrl}/api/Users/{userId}";
+                string url = $"/api/Users";
 
-                var response = await client.DeleteAsync(url);
+                var response = await ApiClient.HttpClient.DeleteAsync(url);
 
                 if (response.IsSuccessStatusCode)
                 {
@@ -420,7 +424,7 @@ namespace CollaboRate
         {
             if (MessageBox.Show("Are you sure you want to permanently delete your account?", "Delete Account", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                bool success = await DeleteUserAccountAsync(CurrentUser.User_ID);
+                bool success = await DeleteUserAccountAsync();
 
                 if (success)
                 {
@@ -452,12 +456,12 @@ namespace CollaboRate
         }
 
         // Method to load notification preferences from API
-        public async Task<bool> LoadUserSettingsAsync(int userId)
-        {
+        public async Task<bool> LoadUserSettingsAsync() 
+        { 
             try
             {
-                string url = $"{ApiBaseUrl}/api/UserSettings/{userId}";
-                var response = await client.GetAsync(url);
+                string url = $"api/UserSettings";
+                var response = await ApiClient.HttpClient.GetAsync(url);
 
                 if (response.IsSuccessStatusCode)
                 {
@@ -486,8 +490,8 @@ namespace CollaboRate
         }
 
         // Method to update notification preferences
-        public async Task<bool> UpdateNotificationPreferencesAsync(int userId, bool pushEnabled, bool emailEnabled)
-        {
+        public async Task<bool> UpdateNotificationPreferencesAsync(bool pushEnabled, bool emailEnabled)
+        { 
             try     
             {
                 btnSaveNotificationPreferences.Enabled = false;
@@ -504,9 +508,9 @@ namespace CollaboRate
                 var json = JsonSerializer.Serialize(settingsDto);
                 var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-                string url = $"{ApiBaseUrl}/api/UserSettings/{userId}";
+                string url = $"api/UserSettings";
 
-                var response = await client.PutAsync(url, content);
+                var response = await ApiClient.HttpClient.PutAsync(url, content);
 
                 btnSaveNotificationPreferences.Enabled = true;
 
@@ -548,7 +552,7 @@ namespace CollaboRate
 
         private async void btnSaveNotificationPreferences_Click(object sender, EventArgs e)
         {
-            await UpdateNotificationPreferencesAsync(CurrentUser.User_ID, tglPushNotifications.Checked, tglEmailNotifications.Checked);
+            await UpdateNotificationPreferencesAsync(tglPushNotifications.Checked, tglEmailNotifications.Checked);
         }
     }
 }

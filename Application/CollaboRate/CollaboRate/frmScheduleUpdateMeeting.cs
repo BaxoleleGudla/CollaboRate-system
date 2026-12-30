@@ -143,9 +143,9 @@ namespace CollaboRate
                     var content = new StringContent(json, Encoding.UTF8, "application/json");
 
                     // API endpoint URL for adding users
-                    string apiUrl = ApiBaseUrl + "/api/Meetings";
+                    string apiUrl = "api/Meetings";
 
-                    HttpResponseMessage response = await client.PostAsync(apiUrl, content);
+                    HttpResponseMessage response = await ApiClient.HttpClient.PostAsync(apiUrl, content);
 
                     response.EnsureSuccessStatusCode();
 
@@ -221,10 +221,10 @@ namespace CollaboRate
 
                     var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-                    string url = $"https://collaborateapi.runasp.net/api/Meetings/{meeting_ID}";
+                    string url = $"api/Meetings/{meeting_ID}";
 
                     // Send put request
-                    HttpResponseMessage response = await client.PutAsync(url, content);
+                    HttpResponseMessage response = await ApiClient.HttpClient.PutAsync(url, content);
 
                     if (response.IsSuccessStatusCode)
                     {
@@ -294,10 +294,10 @@ namespace CollaboRate
                 pbLoadingSpinner.Visible = true;
                 btnCancelMeeting.Enabled = false;
 
-                string url = $"https://collaborateapi.runasp.net/api/Meetings/cancel/{meetingId}";
+                string url = $"api/Meetings/cancel/{meetingId}";
 
                 // Send DELETE request
-                HttpResponseMessage response = await client.DeleteAsync(url);
+                HttpResponseMessage response = await ApiClient.HttpClient.DeleteAsync(url);
 
                 if (response.IsSuccessStatusCode)
                 {

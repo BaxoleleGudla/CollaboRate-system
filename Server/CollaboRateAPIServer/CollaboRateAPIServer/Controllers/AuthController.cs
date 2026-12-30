@@ -12,7 +12,6 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace CollaboRateAPIServer.Controllers
 {
-    [Authorize]
     [ApiController]
 	[Route("api/[controller]")]
     public class AuthController : ControllerBase
